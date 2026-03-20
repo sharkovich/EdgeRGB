@@ -2,7 +2,7 @@
 -- Shared config parsing, effect loading, and arm flash
 
 local CFG_PATH = "/SCRIPTS/DATA/rgb.txt"
-local FX_PATH  = "/SCRIPTS/RGBLED/EdgeRGB/fx/"
+local FX_PATH  = "/SCRIPTS/TOOLS/EdgeRGB/fx/"
 
 local FX_MAP = {
   solid = "solid", throttle = "throttle", police = "police",

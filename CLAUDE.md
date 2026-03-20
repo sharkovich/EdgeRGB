@@ -6,15 +6,19 @@ RGB LED configuration tool and effects for EdgeTX radios.
 
 ```
 EdgeRGB/SCRIPTS/          ← mirrors SD card layout, copy to radio root to install
-├── RGBLED/               — LED effect scripts (loaded via "RGB leds" Special Function)
-│   ├── throttle.lua      — armed: throttle bar + stick indicator + arm flash + fade
-│   └── vrgb.lua          — disarmed: solid color from config
+├── RGBLED/               — Generic loader scripts (assigned to Special Functions)
+│   ├── arm.lua           — armed state loader (reads FX_ARM from config)
+│   └── idle.lua          — idle/disarmed state loader (reads FX_IDLE from config)
 ├── TOOLS/                — Tool scripts (launched from EdgeTX Tools menu)
-│   ├── EdgeRGB.lua       — entry point
+│   ├── EdgeRGB.lua       — tool entry point
 │   └── EdgeRGB/          — modules
 │       ├── config.lua    — color state + config file I/O
 │       ├── editor.lua    — color editor page (R/G/B bars)
-│       ├── menu.lua      — tab menu page (Solid/Throttle)
+│       ├── engine.lua    — effect engine: config parsing, effect dispatch, arm flash
+│       ├── fx/           — effect modules (loaded dynamically by engine)
+│       │   ├── off.lua, solid.lua, throttle.lua, police.lua
+│       │   ├── rainbow.lua, flow.lua, rgbloop.lua, runner.lua
+│       ├── menu.lua      — tab menu page (Idle/Armed + effect selector)
 │       ├── preview.lua   — live LED preview
 │       └── ui.lua        — main loop, page dispatch, popup menu
 └── DATA/
