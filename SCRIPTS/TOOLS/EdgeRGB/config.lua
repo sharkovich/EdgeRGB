@@ -5,6 +5,7 @@ local CFG_PATH = "/SCRIPTS/DATA/rgb.txt"
 
 local BRIGHT_OPTS = {"s1", "s2", "25", "50", "75", "100"}
 local EDIT_TITLES = {"Solid Color", "BG Color", "Bar Color", "Stick Color"}
+local FX_LIST = {"solid", "throttle", "police", "rainbow", "flow", "rgbloop", "runner", "off"}
 
 local S = {
   -- Solid color
@@ -17,9 +18,13 @@ local S = {
   barR = 255, barG = 0, barB = 0,
   -- Throttle stick
   stickR = 178, stickG = 0, stickB = 255,
+  -- Effect selection
+  fxArm = "throttle", fxArmIdx = 2,
+  fxIdle = "solid", fxIdleIdx = 1,
+  armFlash = true,
   -- UI state
   page = 0,          -- 0=menu, 1=color editor
-  tab = 0,           -- 0=Solid, 1=Throttle
+  tab = 0,           -- 0=Idle, 1=Armed
   cursor = 0,        -- 0=tab row, 1+=menu items
   colorCh = 0,       -- 0=R, 1=G, 2=B in editor
   editTarget = 0,    -- 0=solid, 1=bg, 2=bar, 3=stick
@@ -29,6 +34,7 @@ local S = {
   -- Constants
   BRIGHT_OPTS = BRIGHT_OPTS,
   EDIT_TITLES = EDIT_TITLES,
+  FX_LIST = FX_LIST,
 }
 
 local function findBrIdx(br)
@@ -38,10 +44,17 @@ local function findBrIdx(br)
   return 1
 end
 
+local function findFxIdx(name)
+  for i = 1, #FX_LIST do
+    if FX_LIST[i] == name then return i end
+  end
+  return 1
+end
+
 function S.load()
   local file = io.open(CFG_PATH, "r")
   if not file then return end
-  local content = io.read(file, 300)
+  local content = io.read(file, 400)
   io.close(file)
   if not content then return end
 
@@ -73,6 +86,16 @@ function S.load()
     S.stickR, S.stickG, S.stickB = tonumber(sr), tonumber(sg), tonumber(sb)
   end
 
+  -- Effect selection
+  local fa = string.match(content, "FX_ARM=(%w+)")
+  if fa then S.fxArm = fa; S.fxArmIdx = findFxIdx(fa) end
+  local fi = string.match(content, "FX_IDLE=(%w+)")
+  if fi then S.fxIdle = fi; S.fxIdleIdx = findFxIdx(fi) end
+
+  -- Arm flash
+  local af = string.match(content, "ARM_FLASH=(%d)")
+  if af then S.armFlash = (af == "1") else S.armFlash = true end
+
   S.dirty = false
 end
 
@@ -86,7 +109,10 @@ function S.save()
   local out = "R=" .. S.solidR .. ",G=" .. S.solidG .. ",B=" .. S.solidB .. ",BRIGHT=" .. S.solidBright .. "\n"
   out = out .. "THR_BG=" .. S.bgR .. "," .. S.bgG .. "," .. S.bgB .. ",BRIGHT=" .. S.bgBright .. "\n"
   out = out .. "THR_BAR=" .. S.barR .. "," .. S.barG .. "," .. S.barB .. "\n"
-  out = out .. "THR_STICK=" .. S.stickR .. "," .. S.stickG .. "," .. S.stickB
+  out = out .. "THR_STICK=" .. S.stickR .. "," .. S.stickG .. "," .. S.stickB .. "\n"
+  out = out .. "FX_ARM=" .. S.fxArm .. "\n"
+  out = out .. "FX_IDLE=" .. S.fxIdle .. "\n"
+  out = out .. "ARM_FLASH=" .. (S.armFlash and "1" or "0")
   io.write(file, out)
   io.close(file)
   S.dirty = false
@@ -130,7 +156,6 @@ function S.getBrightScale(br)
     if raw then
       local s = math.floor((raw + 1024) / 2048 * 100)
       s = math.min(100, math.max(0, s))
-      -- Quantize to nearest 5% to eliminate analog pot jitter
       s = math.floor(s / 5 + 0.5) * 5
       return s / 100
     end

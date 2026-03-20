@@ -1,10 +1,3 @@
--- Throttle LED Bar script
--- This script creates a throttle indicator on the LED bar
--- Colors configurable via /SCRIPTS/DATA/rgb.txt
--- Deploy to: /SCRIPTS/RGBLED/throttle.lua
--- by btastic_fpv
-
-
 local LED_ARRAY = {25, 26, 27, 28, 29, 30, 31, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 
 local DEADZONE = 50

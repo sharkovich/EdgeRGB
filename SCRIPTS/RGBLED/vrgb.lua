@@ -1,7 +1,3 @@
--- Solid color LED script
--- Reads RGB + brightness from /SCRIPTS/DATA/rgb.txt
--- Deploy to: /SCRIPTS/RGBLED/vrgb.lua
-
 local function getBrightnessFromChannel(channelName)
     local raw = getValue(channelName)
     local brightness = math.floor((raw + 1024) / 2048 * 100)
