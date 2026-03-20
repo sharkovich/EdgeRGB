@@ -17,7 +17,7 @@ local function create(role)
     -- Solid color defaults
     solidR = 255, solidG = 255, solidB = 255, solidBright = "s1",
     -- Throttle BG defaults
-    bgR = 255, bgG = 255, bgB = 0, bgBright = "s1",
+    bgR = 0, bgG = 0, bgB = 0, bgBright = "s1",
     -- Throttle bar defaults
     barR = 255, barG = 0, barB = 0,
     -- Throttle stick defaults

@@ -12,7 +12,7 @@ local S = {
   solidR = 255, solidG = 255, solidB = 255,
   solidBright = "s1", solidBrIdx = 1,
   -- Throttle background
-  bgR = 255, bgG = 255, bgB = 0,
+  bgR = 0, bgG = 0, bgB = 0,
   bgBright = "s1", bgBrIdx = 1,
   -- Throttle bar
   barR = 255, barG = 0, barB = 0,
